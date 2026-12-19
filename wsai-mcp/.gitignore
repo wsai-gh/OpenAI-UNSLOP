@@ -1,0 +1,11 @@
+node_modules/
+**/bin/
+**/obj/
+.env
+.env.*
+*.log
+.wsai-chrome/
+bridge-token
+screenshots/
+test-results/
+playwright-report/

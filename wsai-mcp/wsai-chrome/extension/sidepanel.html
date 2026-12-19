@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WSAI</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    body {
+      padding: 14px;
+      min-height: 100vh;
+    }
+    .panel-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: calc(100vh - 28px);
+    }
+    .brand-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-row .brand {
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .brand-row button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.75rem;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .brand-row button:hover {
+      color: var(--text);
+    }
+    .hero-status {
+      padding: 16px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--bg-1);
+      transition: border-color 0.15s;
+    }
+    .hero-status.live {
+      border-left: 3px solid var(--ok);
+      padding-left: 12px;
+    }
+    .hero-status .state {
+      font-family: var(--font-body);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1.25;
+      margin: 0 0 4px;
+    }
+    .hero-status .detail {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.4;
+      min-height: 1.2em;
+    }
+    .hero-status .pulse-line {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      color: var(--faint);
+      font-family: var(--font-body);
+    }
+    .cta {
+      width: 100%;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .section-head .count,
+    .section-head .meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--faint);
+    }
+    .section-head .actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .preview-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-0);
+    }
+    .preview-frame {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-0);
+      display: grid;
+      place-items: center;
+    }
+    .preview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .preview-empty {
+      padding: 18px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      max-width: 28ch;
+    }
+    .preview-meta {
+      padding: 8px 10px;
+      border-top: 1px solid var(--line);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .preview-meta .url {
+      display: block;
+      font-family: var(--font-mono);
+      color: var(--faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .activity {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-0);
+      max-height: 160px;
+      overflow-y: auto;
+    }
+    .activity li {
+      display: grid;
+      grid-template-columns: 10px 1fr auto;
+      gap: 8px;
+      align-items: start;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.72rem;
+    }
+    .activity li:last-child {
+      border-bottom: 0;
+    }
+    .activity .mark {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 4px;
+      background: var(--ok);
+    }
+    .activity .mark.bad {
+      background: var(--bad);
+    }
+    .activity .sentence {
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .activity .ago {
+      color: var(--faint);
+      font-size: 0.65rem;
+      white-space: nowrap;
+    }
+    .tab-list li.active {
+      background: var(--bg-2);
+      box-shadow: inset 2px 0 0 var(--accent);
+    }
+    .tabs-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .tab-list {
+      flex: 1;
+      max-height: 220px;
+      overflow: auto;
+    }
+    .ghost-link {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.68rem;
+      cursor: pointer;
+      padding: 0;
+    }
+    .ghost-link:hover {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell panel-shell">
+    <div class="brand-row anim-in">
+      <h1 class="brand">WSAI <span>Chrome</span></h1>
+      <button type="button" id="opts">Réglages</button>
+    </div>
+
+    <section class="hero-status anim-in" id="hero" aria-live="polite">
+      <p class="state" id="state">…</p>
+      <p class="detail" id="detail"></p>
+      <div class="pulse-line" id="pulse" hidden>
+        <span class="dot" id="dot"></span>
+        <span id="pulseText"></span>
+      </div>
+    </section>
+
+    <button class="btn btn-primary cta anim-in-delay" id="cta" type="button" hidden>Connecter</button>
+
+    <a class="btn btn-ghost cta anim-in-delay" id="openConsole" href="http://127.0.0.1:17373/" target="_blank" rel="noreferrer" style="text-align:center;text-decoration:none;display:block;">Ouvrir la console</a>
+
+    <section class="anim-in-delay">
+      <div class="section-head">
+        <h2>Aperçu</h2>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="shot">Capturer</button>
+        </div>
+      </div>
+      <div class="preview-card">
+        <div class="preview-frame" id="previewFrame">
+          <p class="preview-empty" id="previewEmpty">
+            Quand l’agent navigue ou capture, l’image apparaît ici.
+          </p>
+          <img id="previewImg" alt="Aperçu de l’onglet" hidden />
+        </div>
+        <div class="preview-meta" id="previewMeta" hidden>
+          <span id="previewTitle"></span>
+          <span class="url" id="previewUrl"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="anim-in-delay">
+      <div class="section-head">
+        <h2>Activité</h2>
+        <button type="button" class="ghost-link" id="clearActivity">Effacer</button>
+      </div>
+      <ul class="activity" id="activity"></ul>
+    </section>
+
+    <div class="tabs-wrap anim-in-delay">
+      <div class="section-head">
+        <h2>Onglets</h2>
+        <span class="count" id="tabCount">0</span>
+      </div>
+      <ul class="tab-list" id="tabs"></ul>
+    </div>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

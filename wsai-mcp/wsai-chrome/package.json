@@ -1,0 +1,33 @@
+{
+  "name": "wsai-chrome",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Local Chrome extension bridge and MCP server for Claude Code, Codex, Cursor and other stdio MCP clients.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/src/index.js",
+    "mcp": "node mcp/index.js",
+    "token": "node server/src/print-token.js",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check.mjs",
+    "test:browser": "node test/browser.mjs",
+    "setup:codex:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-codex.ps1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "ws": "^8.18.3",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.64.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wsai-gh/OpenAI-UNSLOP.git",
+    "directory": "wsai-mcp/wsai-chrome"
+  }
+}

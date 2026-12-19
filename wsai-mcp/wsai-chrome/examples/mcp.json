@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wsai-chrome": {
+      "command": "node",
+      "args": ["/absolute/path/OpenAI-UNSLOP/wsai-mcp/wsai-chrome/mcp/index.js"]
+    }
+  }
+}

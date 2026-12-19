@@ -1,0 +1,4 @@
+[mcp_servers.wsai-chrome]
+command = "node"
+args = ["/absolute/path/OpenAI-UNSLOP/wsai-mcp/wsai-chrome/mcp/index.js"]
+tool_timeout_sec = 130

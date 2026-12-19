@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ff7148" />
+  <title>WSAI — Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/console/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <strong>WSAI</strong>
+          <span class="tag">Console</span>
+        </div>
+      </div>
+      <div class="top-meta">
+        <span class="pill" id="bridgePill">Bridge…</span>
+        <span class="pill" id="brainPill">Cerveau…</span>
+        <button type="button" class="btn ghost" id="btnSettings">Réglages</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="col chat-col">
+        <h1 class="hero">Décris ce que tu veux automatiser.</h1>
+        <p class="lede">L’IA rédige un cahier des charges. Tu valides. <em>Go</em> lance les onglets — en parallèle si besoin.</p>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <form class="composer" id="chatForm">
+          <textarea id="chatInput" rows="3" placeholder="Ex. Ouvre 3 recherches Google en parallèle sur X, Y, Z et résume la première page de résultats." required></textarea>
+          <div class="composer-actions">
+            <button type="submit" class="btn primary" id="btnSend">Envoyer</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="col side-col">
+        <div class="card" id="briefCard">
+          <div class="card-head">
+            <h2>Cahier des charges</h2>
+            <span class="meta" id="briefMeta">En attente</span>
+          </div>
+          <div class="brief-body" id="briefBody">
+            <p class="empty">Parle à gauche. Le brief apparaît ici.</p>
+          </div>
+          <button type="button" class="btn primary go" id="btnGo" disabled>Go</button>
+        </div>
+
+        <div class="card" id="runCard">
+          <div class="card-head">
+            <h2>Workers</h2>
+            <span class="meta" id="runMeta">—</span>
+          </div>
+          <ul class="workers" id="workers"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="settingsDialog">
+    <form method="dialog" class="sheet-inner" id="settingsForm">
+      <header>
+        <h2>Réglages</h2>
+        <button type="submit" class="btn ghost" value="cancel">Fermer</button>
+      </header>
+
+      <fieldset>
+        <legend>Mode</legend>
+        <p class="hint">Le pont Chrome reste toujours sur ta machine. Ici tu choisis le cerveau.</p>
+        <div class="seg">
+          <label><input type="radio" name="mode" value="cloud" /> Cloud</label>
+          <label><input type="radio" name="mode" value="local" /> Local</label>
+        </div>
+      </fieldset>
+
+      <fieldset id="localPathField" hidden>
+        <legend>Local</legend>
+        <label class="block">
+          <input type="radio" name="localPath" value="api" />
+          Clé API (OpenAI-compatible / Ollama…) — la console parle toute seule
+        </label>
+        <label class="block">
+          <input type="radio" name="localPath" value="cursor" />
+          Cursor / MCP — un agent externe pilote (avancé)
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Provider actif</legend>
+        <select id="providerSelect"></select>
+        <label class="label" for="modelInput">Modèle</label>
+        <input id="modelInput" class="field" placeholder="modèle par défaut du provider" />
+        <label class="label" id="baseUrlLabel" for="baseUrlInput" hidden>Base URL</label>
+        <input id="baseUrlInput" class="field" hidden placeholder="http://127.0.0.1:11434/v1" />
+      </fieldset>
+
+      <fieldset>
+        <legend>Clés API</legend>
+        <p class="hint">Validées puis stockées en local sur ta machine (<code>server/.wsai-settings.json</code>). Jamais envoyées ailleurs que vers le provider choisi.</p>
+        <div id="keysList" class="keys"></div>
+        <div class="key-add">
+          <select id="keyProvider"></select>
+          <input id="keyValue" class="field" type="password" autocomplete="off" placeholder="sk-…" />
+          <button type="button" class="btn primary" id="btnSaveKey">Valider &amp; enregistrer</button>
+        </div>
+        <p class="status" id="keyStatus" hidden></p>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <script src="/console/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WSAI Chrome — Connexion</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .page {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    .hero {
+      margin-bottom: 24px;
+    }
+    .hero .brand {
+      font-size: 1.35rem;
+      margin: 0 0 8px;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 36ch;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .stage {
+      padding: 24px 20px;
+      text-align: center;
+      background: var(--bg-1);
+      border-radius: var(--radius);
+    }
+    .stage.live {
+      box-shadow: inset 0 2px 0 0 var(--ok);
+    }
+    .stage .state {
+      font-family: var(--font-body);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      margin: 12px 0 8px;
+    }
+    .stage .detail {
+      margin: 0 auto 22px;
+      max-width: 34ch;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      min-height: 2.6em;
+    }
+    .stage .cta {
+      width: 100%;
+      max-width: 280px;
+    }
+    .advanced {
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      text-align: left;
+    }
+    .advanced summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+      list-style: none;
+      user-select: none;
+    }
+    .advanced summary::-webkit-details-marker {
+      display: none;
+    }
+    .advanced[open] summary {
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .micro {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--faint);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell page">
+    <header class="hero anim-in">
+      <h1 class="brand">WSAI <span>Chrome</span></h1>
+      <p>Bridge local — connexion automatique, multi-Chrome.</p>
+    </header>
+
+    <main class="panel anim-in-delay">
+      <div class="panel-inner stage" id="stage">
+        <span class="dot" id="dot"></span>
+        <p class="state" id="state">…</p>
+        <p class="detail" id="detail"></p>
+        <button class="btn btn-primary cta" id="cta" type="button" hidden>Relancer</button>
+        <p class="status idle" id="status" hidden></p>
+
+        <details class="advanced">
+          <summary>Pairing and port</summary>
+          <label class="label" for="token">Bridge token (npm run token)</label>
+          <input class="field" id="token" type="password" autocomplete="off" placeholder="Paste the local bridge token" />
+          <label class="label" for="port">Port</label>
+          <input class="field" id="port" type="number" value="17373" min="1" max="65535" />
+          <button class="btn btn-ghost" id="save" type="button" style="margin-top:10px;width:100%">Enregistrer le port</button>
+        </details>
+      </div>
+    </main>
+
+    <p class="micro">Localhost uniquement · multi-extensions</p>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "wsai-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Quiet Windows UI Automation tools for MCP clients.",
+  "type": "module",
+  "scripts": {
+    "mcp": "node mcp/index.js",
+    "check": "node --check mcp/index.js && node --check mcp/winapp.js",
+    "test": "node --test test/*.test.js",
+    "test:live": "node test/live.smoke.js",
+    "setup:codex:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-codex.ps1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wsai-gh/OpenAI-UNSLOP.git",
+    "directory": "wsai-mcp/wsai-desktop"
+  }
+}
